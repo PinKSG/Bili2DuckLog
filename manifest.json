@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Bili2DuckLog",
+  "version": "0.5.14",
+  "description": "将 B 站官方影视（番剧、国创、电影、纪录片、电视剧、综艺）的播放进度实时同步到 Ducklog。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuY4KcZTmM9p0PaU5Ls/dLfyGYJokqp1EGDyQn5TadjuyLCT4M3DQV8J6gI9izSqOvh4smtLDlDm6OOhTANc5O81Fx+L9yyjnO5Xtp3joXB28XIuNWUVUVkeVuAFqTTwfuCNYdnJe5gzHBzPvZRWEKiOx9mUHt6LMGcHkVLzf5qitOSmn8H1MATWEltbUHZCZ5qtmUXnqW0fKYlYiTQWAlY5otVjTu3YKPB95r4dtGsjf0qBO6Tgs83TGXIghGns9ARJX95d3ZLCvkDSr2vBUu1VxZ0boei+qM67t3LUY10r24LP77eBEuGTlB7qRe+9y5AOsA6PDuXWaJch28YO+0QIDAQAB",
+  "permissions": [
+    "storage",
+    "identity",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.bilibili.com/*",
+    "https://api.bilibili.com/*",
+    "https://ducklog-api.feifeiduck.cn/*",
+    "https://ducklog.feifeiduck.cn/*",
+    "https://api.themoviedb.org/*"
+  ],
+  "background": {
+    "service_worker": "src/background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.bilibili.com/bangumi/play/*"],
+      "js": ["src/content/bilibili-player.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Bili2DuckLog",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

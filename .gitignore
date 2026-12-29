@@ -1,0 +1,6 @@
+keys/
+*.pem
+*.crx
+release/
+.screenshots/
+.trae-html-share-packages/

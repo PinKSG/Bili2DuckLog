@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bili2DuckLog</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Bili2DuckLog</h1>
+          <p class="subtitle">B 站官方影视 · 实时同步到 Ducklog</p>
+        </div>
+        <button id="openOptions" class="link-button header-settings" type="button">设置</button>
+      </header>
+
+      <div id="banner" class="banner hidden" role="alert"></div>
+
+      <section id="pageCard" class="card"></section>
+
+      <section id="accountCard" class="card"></section>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <div class="label">同步开关</div>
+            <div class="hint">关闭后不再上报播放状态</div>
+          </div>
+          <label class="switch">
+            <input id="enabledToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="version" class="version footer-version"></span>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
