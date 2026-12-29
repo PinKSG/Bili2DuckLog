@@ -25,7 +25,7 @@
    - Chrome：`chrome://extensions`
    - Edge：`edge://extensions`
 3. 开启右上角「开发者模式」
-4. 点击「加载已解压的扩展程序」/「加载解压缩的扩展」，选择本项目根目录（`manifest.json` 所在目录）
+4. 将下载的文件解压拖入到扩展页
 
 ### 关于打包的 CRX
 
