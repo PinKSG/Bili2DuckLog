@@ -20,16 +20,13 @@
 
 ### Chrome / Edge（加载已解压扩展）
 
-1. 下载或克隆本仓库到本地
+1. 下载项目文件到本地
 2. 打开扩展管理页：
    - Chrome：`chrome://extensions`
    - Edge：`edge://extensions`
 3. 开启右上角「开发者模式」
 4. 将下载的文件解压拖入到扩展页
 
-### 关于打包的 CRX
-
-Windows 版 Chrome 会强制禁用非 Chrome 应用商店来源的 CRX（需要将crx改名为.zip）；Edge 在开发者模式下可直接拖入本地 CRX 安装。
 
 ## 使用方法
 
