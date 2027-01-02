@@ -195,6 +195,7 @@ function toResolvedSummary(res) {
     releaseDate: res.releaseDate ?? null,
     releaseYear: res.releaseYear ?? null,
     matchYear: res.matchYear ?? null,
+    preview: res.preview || null,
     episode: res.episode || null,
     mapping: res.mapping || null,
     target: res.target || null
@@ -862,6 +863,7 @@ export function publicTabState(state) {
           releaseDate: res.releaseDate ?? null,
           releaseYear: res.releaseYear ?? null,
           matchYear: res.matchYear ?? null,
+          preview: res.preview || null,
           episode: res.episode,
           mapping: res.mapping,
           target: res.target

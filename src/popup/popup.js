@@ -72,10 +72,6 @@ const PHASE_TEXT = {
   idle: "等待播放"
 };
 
-function openDucklogLogin() {
-  chrome.tabs.create({ url: "https://ducklog.feifeiduck.cn/login" });
-}
-
 function openOptions() {
   chrome.runtime.openOptionsPage();
 }
@@ -166,30 +162,20 @@ function renderPageCard() {
   }
 
   const reason = REASON_TEXT[res.reason] || "尚未自动匹配到对应影视，无法同步";
-  let reasonText = reason;
+  let reasonText = res.preview?.title || reason;
   if (res.reason === "invalid_episode_number" && episode.rawTitle) {
     reasonText = `${reason}「${episode.rawTitle}」`;
   }
   pageCardEl.appendChild(el("div", "mapping-line warning", reasonText));
-  let hintText;
-  if (res.reason === "needs_mapping") {
-    hintText = "请登录 Ducklog 网页后点击「重试识别」；也可在设置中填写 TMDB API Key";
-  } else if (res.reason === "episode_not_found") {
+  let hintText = "请点击「重试识别」或刷新播放页后重试";
+  if (res.reason === "preview" || res.reason === "episode_not_found") {
     hintText = "花絮、预告等非正片内容不同步；切回正片后会自动重新识别";
-  } else {
-    hintText = "请点击「重试识别」或刷新播放页后重试";
   }
   pageCardEl.appendChild(el("div", "hint", hintText));
 
   const actions = el("div", "page-actions");
   actions.appendChild(createButton("重试识别", "btn btn-primary btn-small", onRefreshTab));
-  if (res.reason === "needs_mapping") {
-    actions.appendChild(
-      createButton("登录 Ducklog 网页", "btn btn-secondary btn-small", openDucklogLogin)
-    );
-  } else {
-    actions.appendChild(createButton("打开设置", "btn btn-secondary btn-small", openOptions));
-  }
+  actions.appendChild(createButton("打开设置", "btn btn-secondary btn-small", openOptions));
   pageCardEl.appendChild(actions);
 }
 

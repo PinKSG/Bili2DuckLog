@@ -231,8 +231,61 @@ function inferSeasonNumber(result) {
   return { number: 1, inferred: true };
 }
 
+// B 站部分季的 episodes 列表会混入「预告」条目（section_type=1、badge=预告），需要排除，避免预告片被当成正片同步
+function isPreviewEpisode(rawEp) {
+  if (Number(rawEp?.section_type) === 1) return true;
+  const badge = String(rawEp?.badge || rawEp?.badge_info?.text || "").trim();
+  return /^(预告|预告片|PV|花絮|特辑)/i.test(badge);
+}
+
+function isPreviewSection(section) {
+  const title = String(section?.title || "").trim();
+  if (/预告|PV|花絮|特辑/i.test(title)) return true;
+  return (Array.isArray(section?.episodes) ? section.episodes : []).some(
+    (ep) => isPreviewEpisode(ep) || /预告|PV/i.test(String(ep?.title || ""))
+  );
+}
+
+function buildPreviewInfo(rawEp, sectionTitle = "") {
+  const badge = String(rawEp?.badge || rawEp?.badge_info?.text || "").trim() || "预告";
+  const rawTitle = String(rawEp?.title || "").trim();
+  const longTitle = String(rawEp?.long_title || "").trim();
+  const number = parseEpisodeTitle(rawEp?.title);
+  let label;
+  if (Number.isInteger(number) && /^\d+$/.test(rawTitle)) {
+    // 预告条目自带集号时按「208集 预告 慕兰之战32」格式展示
+    label = [`${number}集`, badge, longTitle].filter(Boolean).join(" ");
+  } else {
+    label =
+      String(rawEp?.show_title || "").trim() ||
+      [rawTitle, longTitle].filter(Boolean).join(" · ") ||
+      sectionTitle ||
+      "预告片";
+  }
+  return {
+    epId: String(rawEp?.ep_id ?? rawEp?.id ?? ""),
+    title: label,
+    badge,
+    durationMs: Number(rawEp?.duration) || 0
+  };
+}
+
 export function parseSeason(result, epId) {
-  const rawEpisodes = Array.isArray(result.episodes) ? result.episodes : [];
+  const allRawEpisodes = Array.isArray(result.episodes) ? result.episodes : [];
+  const previewEpisodes = {};
+  for (const ep of allRawEpisodes) {
+    if (!isPreviewEpisode(ep)) continue;
+    const info = buildPreviewInfo(ep);
+    if (info.epId) previewEpisodes[info.epId] = info;
+  }
+  for (const section of Array.isArray(result.section) ? result.section : []) {
+    if (!isPreviewSection(section)) continue;
+    for (const ep of Array.isArray(section.episodes) ? section.episodes : []) {
+      const info = buildPreviewInfo(ep, section.title);
+      if (info.epId && !previewEpisodes[info.epId]) previewEpisodes[info.epId] = info;
+    }
+  }
+  const rawEpisodes = allRawEpisodes.filter((ep) => !isPreviewEpisode(ep));
   const episodes = rawEpisodes.map((ep, index) => ({
     epId: String(ep.ep_id ?? ep.id ?? ""),
     index,
@@ -265,8 +318,10 @@ export function parseSeason(result, epId) {
     // 自动匹配优先使用页面显示的上映年份，没有上映日期时回退到 B 站上线年份
     matchYear: releaseYear || publishYear || null,
     episodes,
+    previewEpisodes,
     uniqueEpisodeCount: uniqueNumbers.size,
     currentEp,
+    previewEp: previewEpisodes[String(epId)] || null,
     seasonNumber: seasonNumberInfo.number,
     seasonNumberInferred: seasonNumberInfo.inferred,
     seasons: Array.isArray(result.seasons)
@@ -282,7 +337,8 @@ function withCurrentEp(parsed, epId) {
   const key = String(epId);
   return {
     ...parsed,
-    currentEp: parsed.episodes.find((ep) => ep.epId === key) || null
+    currentEp: parsed.episodes.find((ep) => ep.epId === key) || null,
+    previewEp: parsed.previewEpisodes?.[key] || null
   };
 }
 

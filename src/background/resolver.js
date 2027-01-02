@@ -106,6 +106,7 @@ export async function resolveEpisode(epId) {
     releaseDate: season.releaseDate || null,
     releaseYear: season.releaseYear ?? null,
     matchYear: season.matchYear ?? season.publishYear ?? null,
+    preview: season.previewEp || null,
     episode: currentEp
       ? {
           epId: currentEp.epId,
@@ -122,7 +123,12 @@ export async function resolveEpisode(epId) {
   }
 
   if (!currentEp) {
-    return { allowed: true, mapped: false, reason: "episode_not_found", ...base };
+    return {
+      allowed: true,
+      mapped: false,
+      reason: season.previewEp ? "preview" : "episode_not_found",
+      ...base
+    };
   }
 
   let mapping = null;

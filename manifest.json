@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bili2DuckLog",
-  "version": "0.5.14",
+  "version": "0.5.15",
   "description": "将 B 站官方影视（番剧、国创、电影、纪录片、电视剧、综艺）的播放进度实时同步到 Ducklog。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuY4KcZTmM9p0PaU5Ls/dLfyGYJokqp1EGDyQn5TadjuyLCT4M3DQV8J6gI9izSqOvh4smtLDlDm6OOhTANc5O81Fx+L9yyjnO5Xtp3joXB28XIuNWUVUVkeVuAFqTTwfuCNYdnJe5gzHBzPvZRWEKiOx9mUHt6LMGcHkVLzf5qitOSmn8H1MATWEltbUHZCZ5qtmUXnqW0fKYlYiTQWAlY5otVjTu3YKPB95r4dtGsjf0qBO6Tgs83TGXIghGns9ARJX95d3ZLCvkDSr2vBUu1VxZ0boei+qM67t3LUY10r24LP77eBEuGTlB7qRe+9y5AOsA6PDuXWaJch28YO+0QIDAQAB",
   "permissions": [
